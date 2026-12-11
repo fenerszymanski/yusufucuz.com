@@ -18,7 +18,8 @@
         l.id = 'yu-fonts'; l.rel = 'stylesheet'; l.href = FONTS;
         (document.head || document.documentElement).appendChild(l);
       }
-      this.innerHTML = '<style>' + CSS + '</style>' + MARKUP;
+      const styles = CSS.replaceAll('yu-content-creator-berlin', this.localName);
+      this.innerHTML = '<style>' + styles + '</style>' + MARKUP;
 
       this._wireNav();
       this._wireForm();
@@ -149,5 +150,11 @@
 
   if (window.customElements && !customElements.get('yu-content-creator-berlin')) {
     customElements.define('yu-content-creator-berlin', YuBrands);
+  }
+  if (
+    location.pathname.replace(/\/$/, '') === '/content-creator-berlin' &&
+    window.customElements && !customElements.get('yu-brands')
+  ) {
+    customElements.define('yu-brands', class extends YuBrands {});
   }
 })();
